@@ -5,7 +5,7 @@ export default {
   Description: 'lichun 的技术博客，记录 Go 后端开发、AI Agent 和学习实践。',
   Author: 'lichun',
   Avatar: '/assets/images/avatar.jpg',
-  Motto: 'Golang 后端程序员，正在学习 DL',
+  Motto: '保持好奇，持续探索',
   Cover: '/assets/images/home-banner.webp',
   Tips: '',
   TypeWriteList: ['记录代码、AI 与实践。', '把想法写下来，把流程跑通。'],
