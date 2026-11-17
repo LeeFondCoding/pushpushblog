@@ -5,13 +5,13 @@ const canonicalData = new URL(Astro.url.pathname, Astro.site);
 const canonicalURL = canonicalData.href;
 // 页面内容的元数据
 const { Title, Keywords, Description, PageCover, Published, Updated } = Astro.props;
-const { Site, Title: SiteName, Subtitle, Author, Cover, DNSOptimization } = SITE_CONFIG;
+const { Site, Title: SiteName, Subtitle, Author, Cover, Logo, DNSOptimization } = SITE_CONFIG;
 const WebTitle = Title || SiteName;
-const SiteCover = Site + Cover;
+const SiteLogo = new URL(Logo, Site).href;
 const WebCover = new URL(PageCover || Cover, Site).href;
 // Schema.org 结构化数据（JSON-LD）
-const WebSiteData = { "@context": "https://schema.org", "@type": "WebSite", url: canonicalURL, name: WebTitle, description: Description, inLanguage: "zh-CN", image: WebCover, publisher: { "@type": "Organization", name: WebTitle, logo: { "@type": "ImageObject", url: SiteCover } } };
-const ArticleData = { "@context": "https://schema.org", "@type": "BlogPosting", mainEntityOfPage: { "@type": "WebPage", "@id": canonicalURL }, headline: WebTitle, description: Description, image: [WebCover], datePublished: Published ? new Date(Published).toISOString() : undefined, dateModified: (Updated || Published) ? new Date(Updated || Published).toISOString() : undefined, author: { "@type": "Person", name: Author, url: Site }, publisher: { "@type": "Organization", name: SiteName, logo: { "@type": "ImageObject", url: SiteCover } }, keywords: (Keywords || ["Astro", "分享", "博客"]).join(", ") };
+const WebSiteData = { "@context": "https://schema.org", "@type": "WebSite", url: canonicalURL, name: WebTitle, description: Description, inLanguage: "zh-CN", image: WebCover, publisher: { "@type": "Organization", name: WebTitle, logo: { "@type": "ImageObject", url: SiteLogo } } };
+const ArticleData = { "@context": "https://schema.org", "@type": "BlogPosting", mainEntityOfPage: { "@type": "WebPage", "@id": canonicalURL }, headline: WebTitle, description: Description, image: [WebCover], datePublished: Published ? new Date(Published).toISOString() : undefined, dateModified: (Updated || Published) ? new Date(Updated || Published).toISOString() : undefined, author: { "@type": "Person", name: Author, url: Site }, publisher: { "@type": "Organization", name: SiteName, logo: { "@type": "ImageObject", url: SiteLogo } }, keywords: (Keywords || ["Astro", "分享", "博客"]).join(", ") };
 
 // 基础 样式
 import "@/styles/Base.less";
@@ -60,6 +60,9 @@ import "@/styles/Base.less";
 	{DNSOptimization.map((url: string) => <link rel="preconnect" href={url} />)}
 	<!-- LINK 标签 -->
 	<link rel="canonical" href={canonicalURL} />
-	<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+	<link rel="icon" type="image/x-icon" href="/favicon.ico?v=e2" />
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-e2-32.png" />
+	<link rel="icon" type="image/png" sizes="192x192" href="/favicon-e2-192.png" />
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-e2.png" />
 	<slot />
 </head>

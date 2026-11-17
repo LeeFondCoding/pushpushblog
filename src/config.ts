@@ -1,10 +1,13 @@
+const Logo = '/assets/images/explorer-e2.png';
+
 export default {
   Title: 'lichun 的技术博客',
   Site: 'https://pamiryuan.pages.dev',
   Subtitle: '记录代码、AI 与实践',
   Description: 'lichun 的技术博客，记录 Go 后端开发、AI Agent 和学习实践。',
   Author: 'lichun',
-  Avatar: '/assets/images/avatar.jpg',
+  Logo,
+  Avatar: Logo,
   Motto: '保持好奇，持续探索',
   Cover: '/assets/images/home-banner.webp',
   Tips: '',
