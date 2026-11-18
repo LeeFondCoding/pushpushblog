@@ -1,4 +1,4 @@
-const Logo = '/assets/images/explorer-e2.png';
+const Logo = '/assets/images/explorer-e2-transparent.png';
 
 export default {
   Title: 'lichun 的技术博客',
